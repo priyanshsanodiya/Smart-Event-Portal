@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventFlow — Smart Event Registration Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+</head>
+<body>
+
+<!-- ===================== NAVIGATION ===================== -->
+<nav>
+  <div class="nav-brand" onclick="showPage('home')">
+    <div class="nav-logo">EF</div>
+    <span class="nav-name">EventFlow</span>
+  </div>
+  <div class="nav-links">
+    <span class="nav-link active"    onclick="showPage('home');      setNav(this)">Home</span>
+    <span class="nav-link"           onclick="showPage('events');    setNav(this)">Browse Events</span>
+    <span class="nav-link"           onclick="showPage('mytickets'); setNav(this)">My Tickets</span>
+    <span class="nav-link" id="adminNavLink" style="display:none;"
+                                     onclick="showPage('dashboard'); setNav(this)">Admin</span>
+  </div>
+  <div class="nav-actions">
+    <!-- Populated dynamically by updateNavForAuth() -->
+    <div class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">☀️</div>
+    <button class="btn btn-ghost btn-sm" onclick="showPage('login')">Sign In</button>
+    <button class="btn btn-primary btn-sm" onclick="showPage('signup')">Get Started</button>
+  </div>
+</nav>
+
+<!-- Toast container -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- ===================== PAGES ===================== -->
+<div id="page-home"       class="page active"></div>
+<div id="page-events"     class="page"></div>
+<div id="page-mytickets"  class="page"></div>
+<div id="page-dashboard"  class="page"></div>
+<div id="page-login"      class="page"></div>
+<div id="page-signup"     class="page"></div>
+
+<!-- ===================== REGISTRATION MODAL ===================== -->
+<div class="modal-overlay" id="regModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h3 id="regModalTitle">Register for Event</h3>
+        <p id="regModalSub">Complete your registration below</p>
+      </div>
+      <div class="modal-close" onclick="closeModal('regModal')">×</div>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Full Name *</label>
+          <input type="text" class="form-input" id="regName" placeholder="Your full name" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email *</label>
+          <input type="email" class="form-input" id="regEmail" placeholder="your@email.com" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Phone</label>
+          <input type="tel" class="form-input" id="regPhone" placeholder="+91 98765 43210" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Organisation</label>
+          <input type="text" class="form-input" id="regOrg" placeholder="Company / College" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Dietary / Accessibility Needs</label>
+        <input type="text" class="form-input" id="regDiet" placeholder="None / Vegetarian / etc." />
+      </div>
+      <div class="form-group">
+        <label class="form-check">
+          <input type="checkbox" id="regTerms" />
+          <span class="form-check-text">I confirm the information is accurate and agree to the event terms.</span>
+        </label>
+      </div>
+      <div class="price-summary">
+        <div class="price-row"><span class="text-muted">Ticket Price</span><span id="regPriceDisp" class="font-bold">—</span></div>
+        <div class="price-row"><span class="text-muted">Processing Fee</span><span class="font-bold">₹0</span></div>
+        <div class="divider" style="margin:0.5rem 0;"></div>
+        <div class="price-row"><span class="font-bold">Total</span><span id="regTotalDisp" class="font-bold text-accent">—</span></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('regModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="completeRegistration()">Confirm Registration 🎟️</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TICKET MODAL ===================== -->
+<div class="modal-overlay" id="ticketModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h3>Your Ticket 🎟️</h3>
+        <p>Show this QR code at the venue entry.</p>
+      </div>
+      <div class="modal-close" onclick="closeModal('ticketModal')">×</div>
+    </div>
+    <div class="modal-body">
+      <div class="ticket">
+        <div class="ticket-top">
+          <div class="ticket-eyebrow">EventFlow Ticket</div>
+          <h2 id="ticketEventName">—</h2>
+          <p id="ticketEventDate">—</p>
+        </div>
+        <div class="ticket-divider"><div class="ticket-divider-line"></div></div>
+        <div class="ticket-body">
+          <div class="ticket-info-row">
+            <div class="ticket-field"><label>Attendee</label><span id="ticketName">—</span></div>
+            <div class="ticket-field"><label>Email</label><span id="ticketEmail" style="font-size:12px;">—</span></div>
+            <div class="ticket-field"><label>Ticket ID</label><span id="ticketId" class="text-accent">—</span></div>
+            <div class="ticket-field"><label>Location</label><span id="ticketVenue" style="font-size:12px;">—</span></div>
+          </div>
+          <div id="ticketQR" style="width:120px;height:120px;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('ticketModal')">Close</button>
+      <button class="btn btn-teal" onclick="downloadTicket()">⬇ Download Ticket</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/pages/home.js"></script>
+<script src="js/pages/events.js"></script>
+<script src="js/pages/tickets.js"></script>
+<script src="js/pages/dashboard.js"></script>
+<script src="js/pages/auth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

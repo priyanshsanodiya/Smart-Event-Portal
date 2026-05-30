@@ -1,0 +1,95 @@
+/* ============================================================
+   base.css  —  CSS variables, reset, typography
+   ============================================================ */
+
+:root {
+  --bg:            #f5f3ef;
+  --bg2:           #ffffff;
+  --bg3:           #ede9e1;
+  --text:          #1a1714;
+  --text2:         #5c5851;
+  --text3:         #9a9590;
+  --border:        #ddd9d0;
+  --accent:        #c8420e;
+  --accent2:       #e8600f;
+  --accent-light:  #fff0eb;
+  --accent-dark:   #8f2e08;
+  --teal:          #0d7e6a;
+  --teal-light:    #e5f5f1;
+  --purple:        #5b46a8;
+  --purple-light:  #f0eeff;
+  --amber:         #b87420;
+  --amber-light:   #fef6e7;
+  --nav-h:         68px;
+  --radius:        12px;
+  --radius-sm:     8px;
+  --radius-lg:     20px;
+  --shadow:        0 2px 20px rgba(0,0,0,0.06);
+  --shadow-lg:     0 8px 40px rgba(0,0,0,0.12);
+}
+
+[data-theme="dark"] {
+  --bg:            #141210;
+  --bg2:           #1e1b18;
+  --bg3:           #2a2620;
+  --text:          #f0ece6;
+  --text2:         #a09890;
+  --text3:         #6a6460;
+  --border:        #3a3530;
+  --accent:        #f05520;
+  --accent2:       #ff7240;
+  --accent-light:  #2a1a12;
+  --accent-dark:   #ff8c60;
+  --teal:          #2ab89a;
+  --teal-light:    #0d2e28;
+  --purple:        #8b74e0;
+  --purple-light:  #1e1830;
+  --amber:         #e09030;
+  --amber-light:   #2a2010;
+  --shadow:        0 2px 20px rgba(0,0,0,0.3);
+  --shadow-lg:     0 8px 40px rgba(0,0,0,0.5);
+}
+
+/* ---- Reset ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html  { scroll-behavior: smooth; }
+body  {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background 0.3s, color 0.3s;
+}
+
+h1, h2, h3, h4 { font-family: 'DM Serif Display', serif; font-weight: 400; }
+.syne { font-family: 'Syne', sans-serif; }
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar        { width: 6px; }
+::-webkit-scrollbar-track  { background: var(--bg3); }
+::-webkit-scrollbar-thumb  { background: var(--border); border-radius: 3px; }
+
+/* ---- Utility helpers ---- */
+.flex         { display: flex; }
+.flex-center  { display: flex; align-items: center; justify-content: center; }
+.gap-1        { gap: 0.5rem; }
+.gap-2        { gap: 1rem;   }
+.gap-3        { gap: 1.5rem; }
+.mb-1         { margin-bottom: 0.5rem; }
+.mb-2         { margin-bottom: 1rem;   }
+.mb-3         { margin-bottom: 1.5rem; }
+.mb-4         { margin-bottom: 2rem;   }
+.text-sm      { font-size: 13px; }
+.text-xs      { font-size: 11px; }
+.text-muted   { color: var(--text2); }
+.text-accent  { color: var(--accent); }
+.font-bold    { font-family: 'Syne', sans-serif; font-weight: 700; }
+.grid-2       { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.divider      { height: 1px; background: var(--border); margin: 2rem 0; }
+
+.empty-state       { text-align: center; padding: 4rem 2rem; color: var(--text3); }
+.empty-state-icon  { font-size: 3rem; margin-bottom: 1rem; }
+
+/* ---- Avatar ---- */
+.avatar    { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; background: var(--accent-light); color: var(--accent); }
+.avatar-sm { width: 28px; height: 28px; font-size: 11px; }
