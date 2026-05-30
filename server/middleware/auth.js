@@ -1,13 +1,9 @@
-// ============================================================
-// server/middleware/auth.js
-// JWT authentication & role-based authorisation middleware
-// Uses: jsonwebtoken (npm)
-// ============================================================
+
 
 const jwt  = require('jsonwebtoken');
 const { get } = require('../config/database');
 
-// ── Verify JWT token ──────────────────────────────────────
+// ── Verify JWT token 
 async function authenticate(req, res, next) {
   try {
     const authHeader = req.headers.authorization;
@@ -49,7 +45,7 @@ async function authenticate(req, res, next) {
   }
 }
 
-// ── Require admin role ────────────────────────────────────
+// ── Require admin role 
 function requireAdmin(req, res, next) {
   if (req.user?.role !== 'admin') {
     return res.status(403).json({
@@ -60,7 +56,7 @@ function requireAdmin(req, res, next) {
   next();
 }
 
-// ── Optional auth (attaches user if token present) ────────
+// ── Optional auth (attaches user if token present)
 async function optionalAuth(req, res, next) {
   try {
     const authHeader = req.headers.authorization;

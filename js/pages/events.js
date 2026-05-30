@@ -1,7 +1,4 @@
-/* ============================================================
-   pages/events.js  —  Browse Events, event card builder,
-                        filter/search, registration modal
-   ============================================================ */
+
 
 let activeFilter   = 'all';
 let currentEventId = null;

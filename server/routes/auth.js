@@ -1,10 +1,10 @@
-// ============================================================
+
 // server/routes/auth.js
 // POST /api/auth/register  — create account
 // POST /api/auth/login     — sign in, returns JWT
 // GET  /api/auth/me        — get current user profile
 // PUT  /api/auth/me        — update profile
-// ============================================================
+
 
 const express   = require('express');
 const bcrypt    = require('bcryptjs');        // npm: bcryptjs
@@ -18,7 +18,7 @@ const { validate }      = require('../middleware/errorHandler');
 
 const router = express.Router();
 
-// ── Helper: sign JWT ──────────────────────────────────────
+// ── Helper: sign JWT
 function signToken(user) {
   return jwt.sign(
     { id: user.id, email: user.email, role: user.role },
@@ -27,13 +27,13 @@ function signToken(user) {
   );
 }
 
-// ── Helper: safe user object (no password) ────────────────
+// ── Helper: safe user object (no password) 
 function safeUser(u) {
   const { password, ...rest } = u;
   return rest;
 }
 
-// ── POST /api/auth/register ───────────────────────────────
+// ── POST /api/auth/register
 router.post(
   '/register',
   [
@@ -79,7 +79,7 @@ router.post(
   }
 );
 
-// ── POST /api/auth/login ──────────────────────────────────
+// ── POST /api/auth/login
 router.post(
   '/login',
   [
@@ -119,7 +119,7 @@ router.post(
   }
 );
 
-// ── GET /api/auth/me ──────────────────────────────────────
+// ── GET /api/auth/me
 router.get('/me', authenticate, async (req, res, next) => {
   try {
     const user = await get('SELECT * FROM users WHERE id = ?', [req.user.id]);
@@ -140,7 +140,7 @@ router.get('/me', authenticate, async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// ── PUT /api/auth/me ──────────────────────────────────────
+// ── PUT /api/auth/me
 router.put(
   '/me',
   authenticate,
@@ -174,7 +174,7 @@ router.put(
   }
 );
 
-// ── PUT /api/auth/me/password ─────────────────────────────
+// ── PUT /api/auth/me/password
 router.put(
   '/me/password',
   authenticate,

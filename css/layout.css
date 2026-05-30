@@ -1,6 +1,4 @@
-/* ============================================================
-   layout.css  —  Nav, Hero, Section, Event Cards, Dashboard, Auth
-   ============================================================ */
+
 
 /* ---- Page System ---- */
 .page        { display: none; min-height: calc(100vh - var(--nav-h)); padding-top: var(--nav-h); }

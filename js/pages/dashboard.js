@@ -1,6 +1,4 @@
-/* ============================================================
-   pages/dashboard.js  —  Admin Dashboard (API-driven)
-   ============================================================ */
+
 
 function buildDashboardPage() {
   return `

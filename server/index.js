@@ -94,17 +94,17 @@ async function start() {
   try {
     await initDatabase();
     app.listen(PORT, () => {
-      console.log('\n🚀  EventFlow server running!');
+      console.log('\n  EventFlow server running!');
       console.log(`   URL     → http://localhost:${PORT}`);
       console.log(`   API     → http://localhost:${PORT}/api`);
       console.log(`   Health  → http://localhost:${PORT}/api/health`);
       console.log(`   Env     → ${process.env.NODE_ENV}\n`);
       if (process.env.NODE_ENV !== 'production') {
-        console.log('   Tip: run  npm run seed  to add sample data\n');
+        console.log('');
       }
     });
   } catch (err) {
-    console.error('❌  Failed to start server:', err);
+    console.error('  Failed to start server:', err);
     process.exit(1);
   }
 }

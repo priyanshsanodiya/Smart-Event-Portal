@@ -1,13 +1,4 @@
-// ============================================================
-// server/seed.js
-// Run once to populate the database with sample data:
-//   node server/seed.js
-//
-// Creates:
-//   Admin user  → admin@eventflow.in  / Admin@1234
-//   Sample user → user@eventflow.in   / User@1234
-//   6 sample events
-// ============================================================
+
 
 require('dotenv').config();
 const bcrypt = require('bcryptjs');
@@ -97,7 +88,7 @@ async function seed() {
     await initDatabase();
     console.log('\n🌱  Seeding database...\n');
 
-    // ── Admin user ─────────────────────────────────────────
+    // ── Admin user 
     let admin = await get('SELECT id FROM users WHERE email = ?', [ADMIN_EMAIL]);
     if (!admin) {
       const adminId = uuidv4();
@@ -113,7 +104,7 @@ async function seed() {
       console.log(`ℹ️   Admin already exists → ${ADMIN_EMAIL}`);
     }
 
-    // ── Sample user ────────────────────────────────────────
+    // ── Sample user
     let sampleUser = await get('SELECT id FROM users WHERE email = ?', [USER_EMAIL]);
     if (!sampleUser) {
       const userId = uuidv4();
@@ -129,7 +120,7 @@ async function seed() {
       console.log(`ℹ️   Sample user already exists → ${USER_EMAIL}`);
     }
 
-    // ── Events ─────────────────────────────────────────────
+    // ── Events
     let created = 0;
     for (const ev of sampleEvents) {
       const exists = await get('SELECT id FROM events WHERE title = ?', [ev.title]);

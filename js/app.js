@@ -1,6 +1,4 @@
-/* ============================================================
-   app.js  —  Router, page switcher, boot
-   ============================================================ */
+
 
 function showPage(id) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));

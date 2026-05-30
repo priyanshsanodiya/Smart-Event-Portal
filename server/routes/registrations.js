@@ -1,11 +1,4 @@
-// ============================================================
-// server/routes/registrations.js
-// POST   /api/registrations           — register for an event
-// GET    /api/registrations/my        — my registrations (auth)
-// GET    /api/registrations/:id       — single registration
-// DELETE /api/registrations/:id       — cancel registration
-// GET    /api/registrations           — all registrations (admin)
-// ============================================================
+
 
 const express = require('express');
 const { body } = require('express-validator'); // npm: express-validator
@@ -17,7 +10,7 @@ const { validate }                         = require('../middleware/errorHandler
 
 const router = express.Router();
 
-// ── POST /api/registrations ───────────────────────────────
+// ── POST /api/registrations 
 router.post(
   '/',
   authenticate,
@@ -87,7 +80,7 @@ router.post(
   }
 );
 
-// ── GET /api/registrations/my ─────────────────────────────
+// ── GET /api/registrations/my 
 router.get('/my', authenticate, async (req, res, next) => {
   try {
     const regs = await all(
@@ -104,7 +97,7 @@ router.get('/my', authenticate, async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// ── GET /api/registrations/:id ────────────────────────────
+// ── GET /api/registrations/:id
 router.get('/:id', authenticate, async (req, res, next) => {
   try {
     const reg = await get(
@@ -129,7 +122,7 @@ router.get('/:id', authenticate, async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// ── DELETE /api/registrations/:id  (cancel) ───────────────
+// ── DELETE /api/registrations/:id  (cancel) 
 router.delete('/:id', authenticate, async (req, res, next) => {
   try {
     const reg = await get(
@@ -158,7 +151,7 @@ router.delete('/:id', authenticate, async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// ── GET /api/registrations  (admin only) ──────────────────
+// ── GET /api/registrations  (admin only)
 router.get('/', authenticate, requireAdmin, async (req, res, next) => {
   try {
     const { limit = 50, offset = 0, event_id, status } = req.query;

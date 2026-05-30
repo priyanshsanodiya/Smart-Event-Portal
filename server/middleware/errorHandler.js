@@ -1,12 +1,8 @@
-// ============================================================
-// server/middleware/errorHandler.js
-// Centralised error handler + request validation helper
-// Uses: express-validator (npm)
-// ============================================================
+
 
 const { validationResult } = require('express-validator');
 
-// ── Validation result checker ─────────────────────────────
+// ── Validation result checker 
 function validate(req, res, next) {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -19,8 +15,8 @@ function validate(req, res, next) {
   next();
 }
 
-// ── Global error handler (register LAST in app.js) ────────
-function errorHandler(err, req, res, next) {  // eslint-disable-line no-unused-vars
+// ── Global error handler (register LAST in app.js) 
+function errorHandler(err, req, res, next) {  
   console.error('Unhandled error:', err);
 
   // SQLite unique constraint violation
@@ -37,7 +33,7 @@ function errorHandler(err, req, res, next) {  // eslint-disable-line no-unused-v
   res.status(status).json({ success: false, message });
 }
 
-// ── 404 handler ───────────────────────────────────────────
+// ── 404 handler
 function notFound(req, res) {
   res.status(404).json({
     success: false,

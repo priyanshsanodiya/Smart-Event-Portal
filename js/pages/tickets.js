@@ -1,6 +1,4 @@
-/* ============================================================
-   pages/tickets.js  —  My Tickets page (API-driven)
-   ============================================================ */
+
 
 async function renderMyTicketsPage() {
   const page = document.getElementById('page-mytickets');

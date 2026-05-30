@@ -1,12 +1,4 @@
-// ============================================================
-// server/routes/events.js
-// GET    /api/events          — list all events (+ filters)
-// GET    /api/events/:id      — single event detail
-// POST   /api/events          — create event (admin)
-// PUT    /api/events/:id      — update event (admin)
-// DELETE /api/events/:id      — delete event (admin)
-// GET    /api/events/:id/registrations — list registrations (admin)
-// ============================================================
+
 
 const express  = require('express');
 const { body, query } = require('express-validator'); // npm: express-validator
@@ -18,7 +10,7 @@ const { validate }                = require('../middleware/errorHandler');
 
 const router = express.Router();
 
-// ── Helper: get registration count for an event ───────────
+// ── Helper: get registration count for an event 
 async function getRegisteredCount(eventId) {
   const row = await get(
     "SELECT COUNT(*) AS count FROM registrations WHERE event_id = ? AND status != 'cancelled'",
@@ -27,7 +19,7 @@ async function getRegisteredCount(eventId) {
   return row?.count || 0;
 }
 
-// ── GET /api/events ───────────────────────────────────────
+// ── GET /api/events
 router.get('/', optionalAuth, async (req, res, next) => {
   try {
     const { category, search, status = 'active', limit = 50, offset = 0 } = req.query;
@@ -77,7 +69,7 @@ router.get('/', optionalAuth, async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// ── GET /api/events/:id ───────────────────────────────────
+// ── GET /api/events/:id 
 router.get('/:id', optionalAuth, async (req, res, next) => {
   try {
     const ev = await get('SELECT * FROM events WHERE id = ?', [req.params.id]);
@@ -101,7 +93,7 @@ router.get('/:id', optionalAuth, async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// ── POST /api/events  (admin only) ───────────────────────
+// ── POST /api/events  (admin only)
 router.post(
   '/',
   authenticate, requireAdmin,
@@ -135,7 +127,7 @@ router.post(
   }
 );
 
-// ── PUT /api/events/:id  (admin only) ────────────────────
+// ── PUT /api/events/:id  (admin only) 
 router.put(
   '/:id',
   authenticate, requireAdmin,
@@ -175,7 +167,7 @@ router.put(
   }
 );
 
-// ── DELETE /api/events/:id  (admin only) ─────────────────
+// ── DELETE /api/events/:id  (admin only) 
 router.delete('/:id', authenticate, requireAdmin, async (req, res, next) => {
   try {
     const ev = await get('SELECT id FROM events WHERE id = ?', [req.params.id]);
@@ -186,7 +178,7 @@ router.delete('/:id', authenticate, requireAdmin, async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// ── GET /api/events/:id/registrations  (admin only) ──────
+// ── GET /api/events/:id/registrations  (admin only) 
 router.get('/:id/registrations', authenticate, requireAdmin, async (req, res, next) => {
   try {
     const ev = await get('SELECT id, title FROM events WHERE id = ?', [req.params.id]);

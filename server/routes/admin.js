@@ -1,9 +1,4 @@
-// ============================================================
-// server/routes/admin.js
-// GET  /api/admin/stats   — dashboard KPIs
-// GET  /api/admin/users   — all users list
-// PUT  /api/admin/users/:id/role — change user role
-// ============================================================
+
 
 const express = require('express');
 const { body } = require('express-validator');
@@ -17,7 +12,7 @@ const router = express.Router();
 // All admin routes require auth + admin role
 router.use(authenticate, requireAdmin);
 
-// ── GET /api/admin/stats ──────────────────────────────────
+// ── GET /api/admin/stats
 router.get('/stats', async (req, res, next) => {
   try {
     const [
@@ -69,7 +64,7 @@ router.get('/stats', async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// ── GET /api/admin/users ──────────────────────────────────
+// ── GET /api/admin/users
 router.get('/users', async (req, res, next) => {
   try {
     const { limit = 50, offset = 0, search } = req.query;
@@ -92,7 +87,7 @@ router.get('/users', async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// ── PUT /api/admin/users/:id/role ─────────────────────────
+// ── PUT /api/admin/users/:id/role 
 router.put(
   '/users/:id/role',
   [body('role').isIn(['user', 'admin']).withMessage('Role must be user or admin')],
