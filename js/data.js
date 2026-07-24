@@ -1,6 +1,11 @@
+/* ============================================================
+   data.js  —  API base URL + shared in-memory state
+   ============================================================ */
 
-
-const API_BASE = '/api';
+// Auto-detect: same domain on Render, localhost:3000 in dev
+const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+  ? `http://${window.location.hostname}:3000/api`
+  : '/api';
 
 /* In-memory state (populated from API calls) */
 let EVENTS        = [];
@@ -8,11 +13,11 @@ let registrations = [];
 let currentUser   = null;
 
 /* ---- Token helpers ---- */
-function getToken()          { return localStorage.getItem('ef_token'); }
-function setToken(t)         { localStorage.setItem('ef_token', t); }
-function removeToken()       { localStorage.removeItem('ef_token'); }
-function setCurrentUser(u)   { currentUser = u; localStorage.setItem('ef_user', JSON.stringify(u)); }
-function loadStoredUser()    {
+function getToken()        { return localStorage.getItem('ef_token'); }
+function setToken(t)       { localStorage.setItem('ef_token', t); }
+function removeToken()     { localStorage.removeItem('ef_token'); }
+function setCurrentUser(u) { currentUser = u; localStorage.setItem('ef_user', JSON.stringify(u)); }
+function loadStoredUser()  {
   try { currentUser = JSON.parse(localStorage.getItem('ef_user')) || null; }
   catch(_) { currentUser = null; }
 }
@@ -29,5 +34,5 @@ async function apiFetch(path, options = {}) {
   return data;
 }
 
-/* ---- saveRegistrations (no-op — data lives on server now) ---- */
-function saveRegistrations() { /* server handles persistence */ }
+/* ---- no-op: data lives on server ---- */
+function saveRegistrations() {}
